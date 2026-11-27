@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高杨 · 作品集 | 四个项目</title>
+<style>
+  :root{
+    --bg:#0b0e0c; --ink:#e9e6dd; --muted:#8f978e; --line:#222a24;
+    --gold:#d9a45b; --green:#63a06e; --card:#11171480;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #16211a 0%, transparent 60%),
+      radial-gradient(900px 460px at 92% 4%, #241c14 0%, transparent 58%),
+      var(--bg);
+    color:var(--ink);
+    font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+
+  header{padding:80px 0 30px}
+  .kicker{font-size:12px;letter-spacing:.42em;color:var(--green);text-transform:uppercase}
+  h1{margin:16px 0 14px;font-size:clamp(38px,6.4vw,66px);line-height:1.06;letter-spacing:.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--gold)}
+  .sub{color:var(--muted);max-width:640px;font-size:15.5px}
+  .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .nav a{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 13px;border-radius:999px;transition:.2s}
+  .nav a:hover{color:var(--gold);border-color:#3a3226}
+
+  .project{padding:56px 0;border-top:1px solid var(--line);margin-top:40px}
+  .phead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .idx{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--gold);letter-spacing:.18em}
+  h2{margin:0;font-size:clamp(24px,3.4vw,34px);letter-spacing:.01em}
+  .type{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+  .desc{color:var(--muted);max-width:760px;margin:14px 0 0;font-size:15.5px}
+  .desc b{color:var(--ink);font-weight:600}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+  .chip{font-size:12px;color:#a9b2a7;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 0}
+  .shots.two{grid-template-columns:repeat(2,1fr)}
+  .shots .wide{grid-column:span 3}
+  @media(max-width:860px){
+    .shots,.shots.two{grid-template-columns:1fr}
+    .shots .wide{grid-column:span 1}
+  }
+  .shot{display:block;position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#0f1411;
+    box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .25s ease,border-color .25s ease}
+  .shot:hover{transform:translateY(-3px);border-color:#3b3428}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+  .shot.wide img{aspect-ratio:21/8;object-position:center top}
+  .shot small{position:absolute;left:11px;bottom:9px;font-size:11.5px;color:#efe6d2;background:rgba(0,0,0,.6);
+    padding:3px 8px;border-radius:5px;letter-spacing:.04em}
+
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-block;font-size:14px;padding:10px 18px;border-radius:9px;transition:.22s}
+  .btn.solid{background:linear-gradient(180deg,#d9a45b,#b8823c);color:#1b1206;font-weight:700}
+  .btn.solid:hover{filter:brightness(1.07)}
+  .btn.line{border:1px solid var(--line);color:var(--ink)}
+  .btn.line:hover{border-color:var(--gold);color:var(--gold)}
+
+  .placeholder{margin-top:26px;border:1px dashed #2b342c;border-radius:12px;padding:34px;
+    background:linear-gradient(135deg,rgba(99,160,110,.07),rgba(217,164,91,.05));text-align:center}
+  .placeholder strong{display:block;font-size:20px;letter-spacing:.12em;margin-bottom:8px}
+  .placeholder span{color:var(--muted);font-size:13.5px}
+
+  footer{margin-top:70px;padding:36px 0 60px;border-top:1px solid var(--line);color:#6c756c;font-size:12.5px;text-align:center}
+
+  .lb{position:fixed;inset:0;background:rgba(5,8,6,.95);display:none;place-items:center;padding:26px;z-index:30}
+  .lb:target{display:grid}
+  .lb img{max-width:96vw;max-height:88vh;border:1px solid var(--line);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .lb a{position:absolute;top:16px;right:22px;font-size:12.5px;color:#cfc7b4;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker">Portfolio · 2026</div>
+  <h1>高杨 · <em>四个项目</em></h1>
+  <p class="sub">一个 AI 应用、一个校园产品、两个游戏。前两个是「AI 帮我把它做出来」，后两个是「我把爽感做进机制里」。</p>
+  <div class="nav">
+    <a href="#classlink">01 CLASSLINK</a>
+    <a href="#lian">02 黎安校际</a>
+    <a href="#xuanfeng">03 旋锋涤尘</a>
+    <a href="#elementa">04 ELEMENTA</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 -->
+  <section class="project" id="classlink">
+    <div class="phead">
+      <span class="idx">01</span>
+      <h2>CLASSLINK 空教室预约平台</h2>
+      <span class="type">AI 应用 · 全栈</span>
+    </div>
+    <p class="desc">
+      北京邮电大学海南校区专享楼 A 座的全栈教室预约系统。<b>内置 DeepSeek 教室 Agent</b>：管理员用自然语言查询实时占用、课程、预约与设备状态，
+      Agent 只负责准备操作，必须人工确认、服务端重新校验后才执行 —— <b>AI 提议，人拍板</b>。
+      另有三维楼宇数字孪生、SSE 实时刷新、六类冲突校验、设备中控。
+    </p>
+    <div class="chips">
+      <span class="chip">Next.js 16</span><span class="chip">React 18</span><span class="chip">Three.js</span>
+      <span class="chip">SSE 实时</span><span class="chip">DeepSeek Agent</span><span class="chip">Vibe Coding</span>
+    </div>
+    <div class="shots">
+      <a class="shot wide" href="#c1"><img src="screenshots/classlink/01-landing.png" alt="首页"><small>首页</small></a>
+      <a class="shot" href="#c2"><img src="screenshots/classlink/02-overview.png" alt="总览"><small>五层教室总览</small></a>
+      <a class="shot" href="#c3"><img src="screenshots/classlink/03-3d.png" alt="三维孪生"><small>三维楼宇数字孪生</small></a>
+      <a class="shot" href="#c4"><img src="screenshots/classlink/04-ai.png" alt="AI 助手"><small>DeepSeek 助手（工具调用）</small></a>
+      <a class="shot" href="#c5"><img src="screenshots/classlink/05-admin.png" alt="管理台"><small>运营管理台</small></a>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://github.com/yeeyeop/classlink" target="_blank" rel="noopener">查看源码</a>
+      <a class="btn line" href="https://github.com/yeeyeop/classlink/blob/main/docs/TECHNICAL_DESIGN.md" target="_blank" rel="noopener">技术设计</a>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="project" id="lian">
+    <div class="phead">
+      <span class="idx">02</span>
+      <h2>黎安校际数字生态平台</h2>
+      <span class="type">校园 C 端产品 · 已公司化运营</span>
+    </div>
+    <p class="desc">
+      覆盖园区 <b>11 所高校</b>的校际校园生活社区（动态、拼单拼车拼餐、互助、交友、二手、健康）。我负责移动端落地、拉新促活与冷启动，
+      目前<b>实名注册 2000+、累计使用 5000+、754 条真实内容</b>，用户诉求平均 4 小时内闭环；内容治理用 AI 识别＋人工复核三级处置，
+      保持 0 违规舆情。产品已公司化运营（陵水岛醒数字科技）。
+    </p>
+    <div class="chips">
+      <span class="chip">微信小程序</span><span class="chip">冷启动</span><span class="chip">拉新促活</span>
+      <span class="chip">AI 内容治理</span><span class="chip">Codex + GPT</span>
+    </div>
+    <div class="placeholder">
+      <strong>黎安校际</strong>
+      <span>产品已上线运营，源码不公开 · 点击下方按钮访问</span>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://lianxiaoji.cn/" target="_blank" rel="noopener">打开产品</a>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="project" id="xuanfeng">
+    <div class="phead">
+      <span class="idx">03</span>
+      <h2>旋锋涤尘</h2>
+      <span class="type">2D 俯视角弹幕割草 · Unity</span>
+    </div>
+    <p class="desc">
+      单键移动、骨刀自动环绕切割的割草游戏。LV.1 疯狂原始人 → LV.20 铁血战士 → LV.50 未来机甲三段进化，
+      怪潮从四面八方压上来，活下来靠走位。设计出发点很具体：<b>把短视频里「宣传与实物不符」的假割草，做成真实可玩的机制</b>。
+      核心玩法与战斗循环代码由 Gemini 3.0 Pro 生成，我负责拆需求、写提示词、验逻辑、调手感。
+    </p>
+    <div class="chips">
+      <span class="chip">Unity</span><span class="chip">弹幕割草</span><span class="chip">三段式进化</span>
+      <span class="chip">Gemini 3.0 Pro 辅助编码</span><span class="chip">实机演示 4′37″</span>
+    </div>
+    <div class="shots">
+      <a class="shot" href="#x1"><img src="screenshots/xuanfeng/01-title.png" alt="标题界面"><small>标题界面</small></a>
+      <a class="shot" href="#x2"><img src="screenshots/xuanfeng/02-lv1.png" alt="LV.1"><small>LV.1 · 原始人</small></a>
+      <a class="shot" href="#x3"><img src="screenshots/xuanfeng/03-combat.png" alt="LV.14"><small>LV.14 · 怪潮</small></a>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://github.com/yeeyeop/xuanfeng-dichen/releases" target="_blank" rel="noopener">下载试玩</a>
+      <a class="btn line" href="https://github.com/yeeyeop/xuanfeng-dichen" target="_blank" rel="noopener">仓库 / 设计稿</a>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="project" id="elementa">
+    <div class="phead">
+      <span class="idx">04</span>
+      <h2>ELEMENTA · 水 · 火 · 木</h2>
+      <span class="type">2D 平台解谜 · 网页直玩</span>
+    </div>
+    <p class="desc">
+      单文件 HTML5，约 1700 行、零依赖、不用引擎，<b>点开网页就能玩</b>。水、火、木一次只能携带一种：
+      火喷锥形火舌烧树烧怪、水潜进池子汲取（憋气 7 秒）浇灭岩浆冷却成路、木在无底水坑上铺浮萍搭桥。
+      四关按 Braid 和《见证者》的思路做元素复用，四十多轮自然语言迭代打磨手感。
+    </p>
+    <div class="chips">
+      <span class="chip">HTML5 Canvas</span><span class="chip">零依赖</span><span class="chip">元素解谜</span>
+      <span class="chip">Codex + GPT</span><span class="chip">网页直玩</span>
+    </div>
+    <div class="shots">
+      <a class="shot" href="#e1"><img src="screenshots/elementa/01-title.png" alt="标题"><small>标题画面</small></a>
+      <a class="shot" href="#e2"><img src="screenshots/elementa/02-level1.png" alt="第一关"><small>01 · 学</small></a>
+      <a class="shot" href="#e3"><img src="screenshots/elementa/03-level3.png" alt="第三关"><small>03 · 回声链</small></a>
+      <a class="shot" href="#e4"><img src="screenshots/elementa/04-level4.png" alt="第四关"><small>04 · 竖井</small></a>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://yeeyeop.github.io/elementa/" target="_blank" rel="noopener">在线试玩</a>
+      <a class="btn line" href="https://github.com/yeeyeop/elementa" target="_blank" rel="noopener">查看源码</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  高杨 · 北京邮电大学数字媒体技术（2028 届）<br>
+  2026 · 作品集
+</footer>
+
+<!-- lightboxes -->
+<div class="lb" id="c1"><a href="#classlink">关闭</a><img src="screenshots/classlink/01-landing.png" alt=""></div>
+<div class="lb" id="c2"><a href="#classlink">关闭</a><img src="screenshots/classlink/02-overview.png" alt=""></div>
+<div class="lb" id="c3"><a href="#classlink">关闭</a><img src="screenshots/classlink/03-3d.png" alt=""></div>
+<div class="lb" id="c4"><a href="#classlink">关闭</a><img src="screenshots/classlink/04-ai.png" alt=""></div>
+<div class="lb" id="c5"><a href="#classlink">关闭</a><img src="screenshots/classlink/05-admin.png" alt=""></div>
+<div class="lb" id="x1"><a href="#xuanfeng">关闭</a><img src="screenshots/xuanfeng/01-title.png" alt=""></div>
+<div class="lb" id="x2"><a href="#xuanfeng">关闭</a><img src="screenshots/xuanfeng/02-lv1.png" alt=""></div>
+<div class="lb" id="x3"><a href="#xuanfeng">关闭</a><img src="screenshots/xuanfeng/03-combat.png" alt=""></div>
+<div class="lb" id="e1"><a href="#elementa">关闭</a><img src="screenshots/elementa/01-title.png" alt=""></div>
+<div class="lb" id="e2"><a href="#elementa">关闭</a><img src="screenshots/elementa/02-level1.png" alt=""></div>
+<div class="lb" id="e3"><a href="#elementa">关闭</a><img src="screenshots/elementa/03-level3.png" alt=""></div>
+<div class="lb" id="e4"><a href="#elementa">关闭</a><img src="screenshots/elementa/04-level4.png" alt=""></div>
+
+</body>
+</html>
